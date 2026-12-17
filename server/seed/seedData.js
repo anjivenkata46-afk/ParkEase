@@ -99,6 +99,44 @@ export const seedDatabaseIfEmpty = async () => {
     ParkingLot.countDocuments(),
   ]);
 
+  if (process.env.NODE_ENV === 'production') {
+    if (userCount > 0 || lotCount > 0) {
+      return false;
+    }
+
+    const adminEmail = process.env.INITIAL_ADMIN_EMAIL?.trim().toLowerCase();
+    const adminPassword = process.env.INITIAL_ADMIN_PASSWORD;
+    if (!adminEmail || !adminPassword) {
+      throw new Error('INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD are required to seed production data.');
+    }
+
+    console.log('Seeding production database...');
+    const admin = await User.create({
+      name: process.env.INITIAL_ADMIN_NAME || 'ParkEase Administrator',
+      email: adminEmail,
+      password: adminPassword,
+      role: 'admin',
+    });
+
+    for (const seed of LOT_SEEDS) {
+      const lot = await ParkingLot.create({
+        name: seed.name,
+        address: seed.address,
+        city: seed.city,
+        description: seed.description,
+        location: { type: 'Point', coordinates: seed.coordinates },
+        pricing: seed.pricing,
+        amenities: seed.amenities,
+        operatingHours: seed.operatingHours,
+        createdBy: admin._id,
+      });
+      await createSlotsForLot(lot._id);
+    }
+
+    console.log('Production database seeded with an administrator, 6 lots, and 90 slots.');
+    return true;
+  }
+
   if (userCount > 0 && lotCount > 0) {
     return false;
   }
