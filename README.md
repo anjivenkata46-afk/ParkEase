@@ -30,7 +30,13 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
-## Demo Accounts (Seeded Automatically)
+## Public Deployment (Render)
+
+The root `render.yaml` defines a single Render web service that builds the React app and serves it with the API. Create a MongoDB Atlas database, then create a new Blueprint in Render from this repository. When prompted, provide `MONGO_URI`, `INITIAL_ADMIN_EMAIL`, and `INITIAL_ADMIN_PASSWORD`; Render generates the JWT secrets.
+
+On the first production startup, ParkEase creates the configured administrator and the six sample parking lots with their slots. It does not create the shared demo accounts or sample bookings in production. Keep the Atlas database restricted to trusted network sources where possible.
+
+## Demo Accounts (Development Only)
 
 - **Driver:** `driver@parkease.com` / `Driver@123`
 - **Administrator:** `admin@parkease.com` / `Admin@123`
