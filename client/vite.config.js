@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
+    allowedHosts: ['b0937b28-0b37-4cd0-99e2-e3d276a375dd--5173.northcentralus.adcproxy.io'],
     proxy: {
       '/api': {
         target: 'http://localhost:5000',
