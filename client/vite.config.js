@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [react()],
   server: {
     allowedHosts: ['b0937b28-0b37-4cd0-99e2-e3d276a375dd--5173.northcentralus.adcproxy.io'],

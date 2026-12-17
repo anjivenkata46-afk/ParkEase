@@ -30,7 +30,13 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
-## Public Deployment (Render)
+## Public Deployment
+
+### GitHub Pages frontend with Render API
+
+The GitHub Actions workflow builds and publishes the frontend at [https://anjivenkata46-afk.github.io/ParkEase/](https://anjivenkata46-afk.github.io/ParkEase/) on pushes to `main` or `deploy-web-runtime`. In repository **Settings → Pages**, set the source to **GitHub Actions**. The frontend calls the Render API at `https://parkease-me1s.onrender.com`; the API must be live and allow the GitHub Pages origin.
+
+### Full-stack deployment on Render
 
 The root `render.yaml` defines a single Render web service that builds the React app and serves it with the API. Create a MongoDB Atlas database, then create a new Blueprint in Render from this repository. When prompted, provide `MONGO_URI`, `INITIAL_ADMIN_EMAIL`, and `INITIAL_ADMIN_PASSWORD`; Render generates the JWT secrets.
 

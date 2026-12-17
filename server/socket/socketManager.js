@@ -8,6 +8,7 @@ export const initSocket = (httpServer) => {
       origin: process.env.NODE_ENV === 'production'
         ? [
             process.env.CLIENT_URL || 'http://localhost:5173',
+            'https://anjivenkata46-afk.github.io',
             'http://localhost:5173',
             'http://127.0.0.1:5173',
           ]
