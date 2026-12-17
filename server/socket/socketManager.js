@@ -5,11 +5,13 @@ let io = null;
 export const initSocket = (httpServer) => {
   io = new Server(httpServer, {
     cors: {
-      origin: [
-        process.env.CLIENT_URL || 'http://localhost:5173',
-        'http://localhost:5173',
-        'http://127.0.0.1:5173',
-      ],
+      origin: process.env.NODE_ENV === 'production'
+        ? [
+            process.env.CLIENT_URL || 'http://localhost:5173',
+            'http://localhost:5173',
+            'http://127.0.0.1:5173',
+          ]
+        : true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
       credentials: true,
     },
