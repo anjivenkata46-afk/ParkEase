@@ -34,7 +34,9 @@ Open `http://localhost:5173` in your browser.
 
 ### GitHub Pages frontend with Render API
 
-The GitHub Actions workflow builds and publishes the frontend at [https://anjivenkata46-afk.github.io/ParkEase/](https://anjivenkata46-afk.github.io/ParkEase/) on pushes to `main` or `deploy-web-runtime`. In repository **Settings → Pages**, set the source to **GitHub Actions**. The frontend calls the Render API at `https://parkease-me1s.onrender.com`; the API must be live and allow the GitHub Pages origin.
+The GitHub Actions workflow builds and publishes the frontend at [https://anjivenkata46-afk.github.io/ParkEase/](https://anjivenkata46-afk.github.io/ParkEase/) on pushes to `main`. In repository **Settings → Pages**, set the source to **GitHub Actions**. The frontend calls the Render API at `https://parkease-me1s.onrender.com`; the API must be live and allow the GitHub Pages origin. Merge the deployment PR into `main` to publish the frontend.
+
+The backend CI workflow runs smoke tests on pushes to `main` and `deploy-web-runtime`, and on pull requests into `main`. Render handles backend deployment through its GitHub auto-deploy connection.
 
 ### Full-stack deployment on Render
 
